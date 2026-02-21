@@ -1,3 +1,5 @@
+# backend/apps/rooms/models.py
+
 from django.db import models
 from django.conf import settings
 
@@ -18,16 +20,24 @@ class Room(models.Model):
     max_users = models.IntegerField(default=50)
     is_active = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
+    host = models.ForeignKey(
+        settings.AUTH_USER_MODEL, 
+        on_delete=models.CASCADE,
+        related_name='hosted_rooms',
+        null=True,
+        blank=True
+    )
     
     class Meta:
         verbose_name = 'Çalışma Odası'
         verbose_name_plural = 'Çalışma Odaları'
+        ordering = ['-created_at']
     
     def __str__(self):
         return f"{self.name} ({self.category})"
     
     @property
-    def active_users_count(self):
+    def current_participants(self):
         return self.participants.filter(is_active=True).count()
 
 
@@ -40,7 +50,7 @@ class RoomParticipant(models.Model):
     class Meta:
         verbose_name = 'Oda Katılımcısı'
         verbose_name_plural = 'Oda Katılımcıları'
-        unique_together = ['room', 'user']  # Bir kullanıcı bir odaya bir kez katılır
+        unique_together = ['room', 'user']
     
     def __str__(self):
-        return f"{self.user.email} - {self.room.name}"
+        return f"{self.user.username} - {self.room.name}"

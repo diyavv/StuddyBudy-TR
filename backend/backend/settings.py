@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-^-%%b5j9po_fh+20_lmcpro2nfc5j+d25+zppi#nl3h$)n4iu-
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -39,12 +39,14 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     # Third party
+    'corsheaders',
     'rest_framework',
     'rest_framework_simplejwt',
 
     # Local apps
     'apps.users',
     'apps.rooms',
+    'apps.pomodoro',
 ]
 
 AUTH_USER_MODEL = 'users.User'
@@ -52,6 +54,7 @@ AUTH_USER_MODEL = 'users.User'
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -132,3 +135,6 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 # Note: PostgreSQL settings are above. Ensure PostgreSQL server is running.
+
+# CORS - Expo/React Native telefondan erişim için
+CORS_ALLOW_ALL_ORIGINS = True

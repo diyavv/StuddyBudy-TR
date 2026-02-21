@@ -16,8 +16,16 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
+from rest_framework_simplejwt.views import TokenRefreshView
+from apps.users.views import RegisterView, CustomTokenObtainPairView, UserProfileView
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path('api/', include('apps.rooms.urls')),
+    path('api/', include('apps.rooms.urls')),  # rooms router'ı burada
+    path('api/auth/login/', CustomTokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('api/auth/register/', RegisterView.as_view(), name='register'),
+    path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/users/me/', UserProfileView.as_view(), name='user_profile'),
+    path('api/auth/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('api/pomodoro/', include('apps.pomodoro.urls')),
 ]

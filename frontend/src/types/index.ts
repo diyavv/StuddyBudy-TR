@@ -23,13 +23,19 @@ export interface RegisterData extends LoginCredentials {
 export type RoomCategory = 'YKS' | 'Universite' | 'Yazilim' | 'Ingilizce' | 'ALES' | 'KPSS';
 
 export interface Room {
-  id: string;
+  id: number;
   name: string;
   category: RoomCategory;
   description: string;
   max_users: number;
-  active_users_count: number;
+  current_participants: number;
   is_active: boolean;
+  created_at?: string;
+  host?: {
+    id: number;
+    username: string;
+    email: string;
+  };
 }
 
 // API Response
