@@ -1,0 +1,36 @@
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.venv/
+
+# SQLite
+db.sqlite3
+
+# Django
+*.log
+local_settings.py
+
+# VS Code
+.vscode/
+
+# Node
+node_modules/
+package-lock.json
+yarn.lock
+
+# OS files
+.DS_Store
+
+# Environment
+.env
+
+# Coverage
+.tox/
+htmlcov/
+
+# pytest
+.pytest_cache/
